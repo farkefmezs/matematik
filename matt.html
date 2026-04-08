@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ᴍᴀᴛsᴀᴠᴀʀᴀ ʜᴏşɢᴇʟᴅɪɴɪᴢ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f8fa;
+            margin: 0;
+            padding: 0;
+        }
+        .chat-container {
+            width: 350px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            max-height: 500px;
+            overflow: hidden;
+        }
+        .chat-header {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #4e73df;
+        }
+        .chat-box {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f0f4f8 0%, #dfe7ed 100%);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .user-input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #555;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .user-input:focus {
+            background-color: #f1f1f1;
+            box-shadow: 0 0 6px rgba(0, 118, 255, 0.5);
+        }
+        .send-button {
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background-color: #4e73df;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .send-button:hover {
+            background-color: #3b5fcb;
+        }
+        .send-button:active {
+            background-color: #2a46a1;
+        }
+        .message {
+            display: flex;
+            align-items: center;
+            word-wrap: break-word;
+            max-width: 85%;
+        }
+        .message .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .message .text {
+            padding: 15px;
+            border-radius: 15px;
+            background-color: #f0f4f8;
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        .user-message {
+            justify-content: flex-end; /* Mesajı sağa yerleştir */
+        }
+        .user-message .text {
+            background-color: #d1e8ff;
+            color: #333;
+            text-align: right;
+            font-weight: 600;
+        }
+        .bot-message {
+            justify-content: flex-start; /* Bot mesajlarını sola yerleştir */
+        }
+        .bot-message .text {
+            background-color: #f5f8fa;
+            color: #444;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">ᴍᴀᴛsᴀᴠᴀʀᴀ ʜᴏşɢᴇʟᴅɪɴɪᴢ</div>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="input-container">
+        <input type="text" class="user-input" id="user-input" placeholder="Mesajınızı buraya yazın..." onkeydown="if(event.key === 'Enter'){sendMessage()}">
+        <button class="send-button" onclick="sendMessage()">Gönder</button>
+    </div>
+</div>
+
+<script>
+    let userName = '';
+    let isProblemStarted = false;
+
+    // Başlangıçta ismi sorma
+    function startChat() {
+        let greetingMessage = "Merhaba!👋 İsmini öğrenebilir miyim?😁";
+        displayBotMessage(greetingMessage);
+    }
+
+    // Bot mesajlarını ekle
+    function displayBotMessage(message) {
+        let botMessage = document.createElement("div");
+        botMessage.classList.add("message", "bot-message");
+
+        let botAvatar = document.createElement("img");
+        botAvatar.src = "https://www.w3schools.com/w3images/avatar6.png";
+        botAvatar.classList.add("avatar");
+
+        let botText = document.createElement("div");
+        botText.classList.add("text");
+        botText.textContent = message;
+
+        botMessage.appendChild(botAvatar);
+        botMessage.appendChild(botText);
+
+        document.getElementById("chat-box").appendChild(botMessage);
+        document.getElementById("chat-box").scrollTop = document.getElementById("chat-box").scrollHeight;
+    }
+
+    // Kullanıcı ismini yazınca
+    function sendMessage() {
+        let userInput = document.getElementById("user-input").value;
+        if (userInput.trim() !== "") {
+            if (!userName) {
+                userName = userInput;  // Kullanıcı adını kaydediyoruz
+                let userMessage = document.createElement("div");
+                userMessage.classList.add("message", "user-message");
+
+                let userAvatar = document.createElement("img");
+                userAvatar.src = "https://www.w3schools.com/w3images/avatar2.png";
+                userAvatar.classList.add("avatar");
+
+                let userText = document.createElement("div");
+                userText.classList.add("text");
+                userText.textContent = userInput;
+
+                userMessage.appendChild(userAvatar);
+                userMessage.appendChild(userText);
+
+                document.getElementById("chat-box").appendChild(userMessage);
+                document.getElementById("user-input").value = ""; // Mesaj kutusunu temizle
+
+                // Tanışma mesajını göster
+                setTimeout(() => {
+                    displayBotMessage(`Merhaba ${userName}! Tanıştığımıza memnun oldum!😀 Ben Geliştiricim Mehmet'in yaptığı Matematik botuyum ismim Matsavar🫠 Seninle işlemleri yapmak için sabırsızlanıyorum!😋`);
+                    setTimeout(() => {
+                        displayBotMessage("Hadi Matematiksel Problemleri çözmeye başlayalım! 😊");
+                    }, 1500);
+                }, 1500);
+            } else {
+                // Kullanıcıdan gelen mesajı ekle
+                let userMessage = document.createElement("div");
+                userMessage.classList.add("message", "user-message");
+
+                let userAvatar = document.createElement("img");
+                userAvatar.src = "https://www.w3schools.com/w3images/avatar2.png";
+                userAvatar.classList.add("avatar");
+
+                let userText = document.createElement("div");
+                userText.classList.add("text");
+                userText.textContent = userInput;
+
+                userMessage.appendChild(userAvatar);
+                userMessage.appendChild(userText);
+
+                document.getElementById("chat-box").appendChild(userMessage);
+                document.getElementById("user-input").value = ""; // Mesaj kutusunu temizle
+
+                // Kontrol et: Geçersiz işlem girişi
+                let problem = parseFloat(userInput);
+                if (isNaN(problem)) {
+                    displayBotMessage(" Lütfen sadece sayı gir! 😅");
+
+                } else {
+                    setTimeout(() => {
+                        if (problem <= 1000) {
+                            displayBotMessage("Bu çok basit! 😄 Hadi ama  biraz daha zor bir soru deneyelim.👊");
+                        } else if (problem <= 5000) {
+                            displayBotMessage("Hmm, biraz daha zor. Ama çözeceğim bekle bakalım 🤔 Çözüyorum...");
+                        } else {
+                            displayBotMessage("Bu bayağı zor! 🤖😮 Başlıyorum...");
+                        }
+                        solveMathProblem(userInput);
+                    }, 1500);
+                }
+            }
+        }
+    }
+
+    // Matematik problemini çöz
+    function solveMathProblem(problem) {
+        let solution = eval(problem); // eval ile doğru işlemi yapacak şekilde düzenledim
+        setTimeout(() => {
+            displayBotMessage(`${userName}, çözüm: ${solution}. 🎉`);
+        }, 2000);
+    }
+
+    // Sayfa yüklendiğinde sohbeti başlat
+    window.onload = startChat;
+</script>
+
+</body>
+</html>
